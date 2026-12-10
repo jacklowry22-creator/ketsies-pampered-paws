@@ -1,12 +1,7 @@
 import { Reveal } from "@/components/Reveal";
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@/components/ui/accordion";
+import { ChevronDown } from "lucide-react";
 
-const faqs = [
+export const faqs = [
   {
     q: "How long does a groom typically take?",
     a: "A standard grooming session usually takes between 60–90 minutes, depending on your dog's breed, temperament, coat condition, and whether matting is present.",
@@ -53,22 +48,21 @@ export function FAQ() {
           <div className="gold-divider w-32 mx-auto mt-8" />
         </div>
         <Reveal>
-          <Accordion type="single" collapsible className="w-full space-y-3">
+          <div className="w-full space-y-3">
             {faqs.map((f, i) => (
-              <AccordionItem
+              <details
                 key={i}
-                value={`item-${i}`}
-                className="bg-card border border-border rounded-2xl px-6 data-[state=open]:shadow-luxe transition-shadow"
+                name="faq"
+                className="group bg-card border border-border rounded-2xl px-6 open:shadow-luxe transition-shadow"
               >
-                <AccordionTrigger className="font-display text-xl md:text-2xl text-charcoal text-left hover:no-underline py-5">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-display text-xl md:text-2xl text-charcoal text-left py-5 [&::-webkit-details-marker]:hidden">
                   {f.q}
-                </AccordionTrigger>
-                <AccordionContent className="text-charcoal/75 leading-relaxed text-[15px] pb-6">
-                  {f.a}
-                </AccordionContent>
-              </AccordionItem>
+                  <ChevronDown className="h-4 w-4 shrink-0 text-muted-foreground transition-transform duration-200 group-open:rotate-180" />
+                </summary>
+                <p className="text-charcoal/75 leading-relaxed text-[15px] pb-6">{f.a}</p>
+              </details>
             ))}
-          </Accordion>
+          </div>
         </Reveal>
       </div>
     </section>

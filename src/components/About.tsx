@@ -50,7 +50,7 @@ export function About() {
 
         <div className="order-1 lg:order-2 relative">
           <div className="relative aspect-[4/5] rounded-3xl overflow-hidden shadow-luxe">
-            <img src={colettePhoto} alt="Colette, owner and groomer at Ketsie's Pet Retreat, with a client" className="w-full h-full object-cover" />
+            <img src={colettePhoto} alt="Colette, owner and groomer at Ketsie's Dog Grooming, with a client" className="w-full h-full object-cover" />
           </div>
           <div className="hidden xl:block absolute -bottom-10 -left-8 w-44 h-56 rounded-2xl overflow-hidden shadow-luxe border-4 border-cream rotate-[-4deg]">
             <img src={dogEarmuffs} alt="Calm golden retriever wearing protective ear muffs during grooming" className="w-full h-full object-cover" />

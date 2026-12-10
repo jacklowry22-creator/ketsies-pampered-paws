@@ -36,6 +36,7 @@ export const Route = createRootRoute({
           "Boutique one-on-one dog grooming in Pearl River, NY. Founded by Colette. Call or text 845-558-6870.",
       },
       { name: "author", content: "Ketsie's Dog Grooming" },
+      { name: "msvalidate.01", content: "27909F6B1AC03C1F19AF7E64B612081C" },
       { property: "og:title", content: "Ketsie's Dog Grooming | Pearl River, NY" },
       {
         property: "og:description",
@@ -49,6 +50,7 @@ export const Route = createRootRoute({
       { property: "og:image:width", content: "1200" },
       { property: "og:image:height", content: "630" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:image", content: "https://www.ketsiesdoggrooming.com/og-image.png" },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
@@ -71,16 +73,26 @@ export const Route = createRootRoute({
           founder: { "@type": "Person", name: "Colette" },
           address: {
             "@type": "PostalAddress",
+            streetAddress: "110 Mountain View Ave",
             addressLocality: "Pearl River",
             addressRegion: "NY",
+            postalCode: "10965",
             addressCountry: "US",
           },
-          geo: {
-            "@type": "GeoCoordinates",
-            latitude: 41.059,
-            longitude: -74.0218,
-          },
-          priceRange: "$$",
+          image: "https://www.ketsiesdoggrooming.com/og-image.png",
+          openingHoursSpecification: [
+            {
+              "@type": "OpeningHoursSpecification",
+              dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+              opens: "07:00",
+              closes: "16:00",
+            },
+          ],
+          sameAs: [
+            "https://www.facebook.com/ketsiesdoggrooming",
+            "https://share.google/SOSlKwz1AnW3fGiey",
+            "https://g.page/r/Ca_xXkKYc9T5EBM/review",
+          ],
           knowsAbout: [
             "dog grooming",
             "puppy grooming",
