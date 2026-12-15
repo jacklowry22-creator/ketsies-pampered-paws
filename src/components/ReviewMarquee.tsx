@@ -1,10 +1,10 @@
 const reviews = [
-  { text: "Ketsie's is a game changer! My dog used to hate grooming, but with Colette's one-on-one approach, he's so much calmer.", name: "Sarah P.", loc: "Pearl River" },
-  { text: "Finally, a groomer who understands nervous dogs! Colette was patient and kind. The personalized toothbrush was a lovely touch!", name: "Mark T." },
-  { text: "Highly recommend Ketsie's Dog Grooming! The stress-free environment is noticeable, and the ear plucking service is a huge plus for us.", name: "Jessica L." },
-  { text: "The puppy intro groom was perfect for my 3-month-old lab! He even got a cute little bandana to take home. Ketsie's will be our regular groomer!", name: "Emily C." },
-  { text: "Excellent service! My large doodle gets a full groom, and Colette handles him with such care. The hour to hour and a half timeframe is so convenient.", name: "Brian S." },
-  { text: "So thankful for Ketsie's gentle approach with my senior dog. She can be anxious, but Colette was patient and gave her the individualized care she needed.", name: "Robert H." },
+  { text: "No matter what was going on, I always felt like my dog was safe, loved, and in the best hands.", name: "Nicole Duffy", loc: "Cafe Diem Owner, Local Resident" },
+  { text: "Her place is spotless, not to mention walking in from the outside is a sanctuary!", name: "Janet O'Shea" },
+  { text: "She was incredibly helpful and most importantly my dog trusted her and remained calm through the process.", name: "Meaghan McKenna", loc: "Bulldog mom" },
+  { text: "Phenomenal place and will be returning ♥", name: "Drea M.", loc: "Puppy parent" },
+  { text: "Zucc is always relaxed with her, which says everything.", name: "Mary Russo", loc: "Pearl River" },
+  { text: "The grooming space is always clean and organized, and Colette works efficiently without ever compromising the quality.", name: "Jennifer Dalceredo", loc: "Pearl River" },
 ];
 
 function Card({ text, name, loc }: { text: string; name: string; loc?: string }) {
