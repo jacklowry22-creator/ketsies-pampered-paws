@@ -1,5 +1,5 @@
 const reviews = [
-  { text: "No matter what was going on, I always felt like my dog was safe, loved, and in the best hands.", name: "Nicole Duffy", loc: "Cafe Diem Owner, Local Resident" },
+  { text: "No matter what was going on, I always felt like my dog was safe, loved, and in the best hands.", name: "Nicole Duffy", loc: "Local Resident" },
   { text: "Her place is spotless, not to mention walking in from the outside is a sanctuary!", name: "Janet O'Shea" },
   { text: "She was incredibly helpful and most importantly my dog trusted her and remained calm through the process.", name: "Meaghan McKenna", loc: "Bulldog mom" },
   { text: "Phenomenal place and will be returning ♥", name: "Drea M.", loc: "Puppy parent" },
