@@ -15,7 +15,7 @@ function Card({ text, name, loc }: { text: string; name: string; loc?: string })
           <span key={i}>{s}</span>
         ))}
       </div>
-      <p className="text-cream/90 text-sm leading-relaxed font-serif italic">"{text}"</p>
+      <p className="text-cream/90 text-base leading-relaxed font-serif italic">"{text}"</p>
       <p className="mt-4 text-gold text-xs uppercase tracking-widest">
         — {name}{loc ? `, ${loc}` : ""}
       </p>
