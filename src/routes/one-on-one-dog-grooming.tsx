@@ -207,7 +207,7 @@ function OneOnOneGrooming() {
 
       <section className="bg-charcoal text-cream py-24 md:py-36 border-t border-gold/20">
         <Reveal className="max-w-4xl mx-auto px-6 text-center">
-          <h2 className="font-display text-4xl md:text-6xl leading-tight">Let's find the right morning for your pup.</h2>
+          <h2 className="font-display text-4xl md:text-6xl leading-tight">Let's find the right time for your pup.</h2>
           <div className="gold-divider w-32 mx-auto mt-8 mb-10" />
           <div className="flex justify-center"><CallAndText /></div>
           <Link to="/" hash="services" hashScrollIntoView={{ behavior: "smooth" }} className="inline-block text-gold mt-8 hover:underline underline-offset-4">See all services</Link>
