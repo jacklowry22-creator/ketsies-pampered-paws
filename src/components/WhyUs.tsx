@@ -5,7 +5,7 @@ const items = [
   {
     icon: Heart,
     title: "One-on-One Morning Appointments",
-    body: "Some dogs do best with the room to themselves. We dedicate our first appointment each morning to one-on-one grooming for nervous, anxious, or senior dogs, so your pup is the only dog in the room from start to finish. A surcharge applies. Please book a week or two ahead.",
+    body: "Some dogs do best with the room to themselves. We dedicate our first appointment each morning to one-on-one grooming for nervous, anxious, or senior dogs, so your pup is the only dog in the room from start to finish. A surcharge applies. Just give us a little notice and we'll save a morning for your pup.",
   },
   {
     icon: Clock,
