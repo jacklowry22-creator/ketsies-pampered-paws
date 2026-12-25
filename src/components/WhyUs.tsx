@@ -4,8 +4,8 @@ import { Heart, Clock, Sparkles, Gift, Trees, PawPrint } from "lucide-react";
 const items = [
   {
     icon: Heart,
-    title: "One-on-One Morning Appointments",
-    body: "Some dogs do best with the room to themselves. We dedicate our first appointment each morning to one-on-one grooming for nervous, anxious, or senior dogs, so your pup is the only dog in the room from start to finish. A surcharge applies. Just give us a little notice and we'll save a morning for your pup.",
+    title: "Dedicated One-on-One Grooming",
+    body: "Some dogs do best with the room to themselves. We dedicate our first appointment each morning to one-on-one grooming for nervous, anxious, or senior dogs, and on lighter days we can open up more. Your pup is the only dog in the room, so we ask for pickup as soon as the groom is done. A surcharge applies. Just give us a little notice and we'll save a spot for your pup.",
   },
   {
     icon: Clock,

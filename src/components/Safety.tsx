@@ -6,7 +6,7 @@ const pledges = [
   {
     icon: ShieldCheck,
     title: "Tailored Grooming Experience",
-    body: "Most dogs do great in our regular appointments. For nervous, anxious, or senior dogs, we offer dedicated one-on-one grooming first thing in the morning, when the studio is calm, quiet, and all theirs. A surcharge applies. Let us know when you book and we'll find the perfect morning for your pup.",
+    body: "Most dogs do great in our regular appointments. For nervous, anxious, or senior dogs, we offer dedicated one-on-one grooming, first thing in the morning or on a lighter day, when the studio is calm, quiet, and all theirs. A surcharge applies. Let us know when you book and we'll find the perfect time for your pup.",
   },
   {
     icon: Home,
