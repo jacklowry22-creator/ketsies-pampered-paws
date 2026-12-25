@@ -1,10 +1,11 @@
 import { Link } from "@tanstack/react-router";
 import { Logo } from "./Logo";
 import { Phone, MapPin, Facebook } from "lucide-react";
+import celticRiverCrest from "@/assets/celtic-river-crest.png.asset.json";
 
 export function Footer() {
   return (
-    <footer className="bg-charcoal text-cream pt-16 pb-8 border-t border-gold/20">
+    <footer className="bg-charcoal text-cream pt-16 pb-[calc(7rem+env(safe-area-inset-bottom))] lg:pb-8 border-t border-gold/20">
       <div className="max-w-7xl mx-auto px-6">
         <div className="grid md:grid-cols-4 gap-10 mb-12">
           <div>
@@ -69,18 +70,20 @@ export function Footer() {
           <p>© {new Date().getFullYear()} Ketsie's Dog Grooming. All rights reserved.</p>
           <p className="font-serif italic">Made with love for every pup.</p>
         </div>
-        <p className="text-center text-[11px] text-cream/50 mt-6 font-serif italic tracking-wide">
-          Website designed by{" "}
+        <div className="flex justify-center mt-6">
           <a
             href="https://celticrivermarketing.com"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-gold hover:text-gold-light transition-colors underline-offset-4 hover:underline"
+            className="group inline-flex items-center gap-3"
           >
-            Celtic River Marketing
+            <img src={celticRiverCrest.url} alt="" width={132} height={135} loading="lazy" className="h-11 w-auto shrink-0 group-hover:scale-105 transition-transform" />
+            <span className="text-left">
+              <span className="block text-[11px] text-cream/60">Website designed by</span>
+              <span className="block text-gold font-display text-lg group-hover:text-gold-light transition-colors">Celtic River Marketing</span>
+            </span>
           </a>
-          .
-        </p>
+        </div>
       </div>
     </footer>
   );

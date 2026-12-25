@@ -1,21 +1,23 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Phone, MessageCircle } from "lucide-react";
+import { Phone, MessageCircle, Heart, PawPrint, HandHeart, Home, Sparkles, Scissors, Clock, CalendarDays } from "lucide-react";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
 import { StickyCallBar } from "@/components/StickyCallBar";
 import { Reveal } from "@/components/Reveal";
 import { reviews } from "@/components/Reviews";
 import waitingForMom from "@/assets/waiting-for-mom.jpeg.asset.json";
+import coletteBailey from "@/assets/colette-bailey.jpg";
+import cavapoo from "@/assets/dog-cavapoo.jpg";
 
 const pageUrl = "https://www.ketsiesdoggrooming.com/one-on-one-dog-grooming";
 const title = "One-on-One Dog Grooming in Pearl River, NY | Ketsie's";
 const description = "Dedicated one-on-one grooming for nervous, anxious and senior dogs in Pearl River, NY. Your pup is the only dog in the room. Call or text 845-558-6870.";
 
 const suitableFor = [
-  "Nervous or anxious dogs",
-  "Senior dogs",
-  "Dogs who had a bad experience at another groomer",
-  "Dogs who do better without other dogs around",
+  { icon: Heart, title: "Nervous or anxious dogs", text: "A calm, quiet room with no other dogs to worry about." },
+  { icon: PawPrint, title: "Senior dogs", text: "A gentle visit where older pups never have to share the space." },
+  { icon: HandHeart, title: "Dogs who had a bad experience at another groomer", text: "A fresh start with Colette's patient, gentle handling." },
+  { icon: Home, title: "Dogs who do better without other dogs around", text: "The studio is all theirs, from drop-off to pickup." },
 ];
 
 const steps = [
@@ -26,11 +28,24 @@ const steps = [
 ];
 
 const goodToKnow = [
-  "A surcharge applies to one-on-one appointments.",
-  "The final price depends on your dog's coat. If there's matting, the price may change once we see the condition in person.",
-  "Most grooms take 60–90 minutes.",
-  "Open Monday to Saturday, 7am to 4pm. Closed Sundays.",
+  { icon: Sparkles, title: "One-on-one surcharge", text: "A surcharge applies to one-on-one appointments." },
+  { icon: Scissors, title: "Your dog's coat", text: "The final price depends on your dog's coat. If there's matting, the price may change once we see the condition in person." },
+  { icon: Clock, title: "Time", text: "Most grooms take 60–90 minutes." },
+  { icon: CalendarDays, title: "Hours", text: "Open Monday to Saturday, 7am to 4pm. Closed Sundays." },
 ];
+
+const reviewHighlights: Record<string, string> = {
+  "Mikayla Cunney": "Colette was incredibly patient and gentle",
+  "Jennifer Dalceredo": "always calm and comfortable with her",
+  John: "even my nervous pup felt at ease with her",
+};
+
+function HighlightedReview({ text, name }: { text: string; name: string }) {
+  const phrase = reviewHighlights[name];
+  const index = phrase ? text.indexOf(phrase) : -1;
+  if (!phrase || index < 0) return <>{text}</>;
+  return <>{text.slice(0, index)}<span className="text-gold">{phrase}</span>{text.slice(index + phrase.length)}</>;
+}
 
 const nervousDogReviews = ["Mikayla Cunney", "Jennifer Dalceredo", "John"].flatMap(
   (name) => reviews.filter((review) => review.name === name),
@@ -135,21 +150,34 @@ function OneOnOneGrooming() {
       </section>
 
       <section className="py-24 md:py-36">
-        <div className="max-w-7xl mx-auto px-6">
-          <Reveal className="text-center mb-14">
-            <h2 className="font-display text-4xl md:text-6xl leading-tight">Is one-on-one right for your dog?</h2>
-            <div className="gold-divider w-32 mx-auto mt-8" />
+        <div className="max-w-7xl mx-auto px-6 grid lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] gap-12 lg:gap-16 items-center">
+          <Reveal>
+            <img src={coletteBailey} alt="Colette hugging a golden retriever in a red bandana at Ketsie's" loading="lazy" width={1440} height={1920} className="w-full aspect-[4/3] lg:aspect-[4/5] object-cover object-[50%_60%] rounded-3xl shadow-luxe" />
           </Reveal>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {suitableFor.map((item, i) => (
-              <Reveal key={item} delay={i * 0.05} className="bg-card border border-gold/20 rounded-3xl p-8 shadow-luxe">
-                <h3 className="font-display text-2xl leading-tight">{item}</h3>
+          <div className="min-w-0">
+            <Reveal className="text-center lg:text-left mb-10">
+              <p className="text-gold-deep uppercase tracking-[0.4em] text-xs mb-5">Who it's for</p>
+              <h2 className="font-display text-4xl md:text-6xl leading-tight">Is one-on-one <span className="text-gold-deep">right for your dog?</span></h2>
+              <div className="gold-divider w-32 mx-auto lg:mx-0 mt-8" />
+            </Reveal>
+            <div className="grid sm:grid-cols-2 gap-6">
+              {suitableFor.map((item, i) => {
+                const Icon = item.icon;
+                return (
+                  <Reveal key={item.title} delay={i * 0.05} className="group bg-card border border-gold/20 rounded-3xl p-6 shadow-luxe hover:border-gold/50 hover:-translate-y-2 transition-all duration-500">
+                    <div className="w-12 h-12 rounded-xl bg-charcoal flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
+                      <Icon className="w-6 h-6 text-gold" strokeWidth={1.5} />
+                    </div>
+                    <h3 className="font-display text-2xl leading-tight mb-3">{item.title}</h3>
+                    <p className="text-charcoal/70 text-sm leading-relaxed">{item.text}</p>
+                  </Reveal>
+                );
+              })}
+            </div>
+            <Reveal className="text-center lg:text-left text-charcoal/75 text-lg leading-relaxed mt-10">
+              <p>Most dogs do great in our regular appointments. Not sure? Text us a photo and tell us a little about your pup, and we'll help you decide.</p>
               </Reveal>
-            ))}
           </div>
-          <Reveal className="text-center text-charcoal/75 text-lg leading-relaxed max-w-3xl mx-auto mt-12">
-            <p>Most dogs do great in our regular appointments. Not sure? Text us a photo and tell us a little about your pup, and we'll help you decide.</p>
-          </Reveal>
         </div>
       </section>
 
@@ -172,36 +200,64 @@ function OneOnOneGrooming() {
       </section>
 
       <section className="py-24 md:py-36">
-        <div className="max-w-4xl mx-auto px-6">
-          <Reveal className="text-center mb-14">
-            <h2 className="font-display text-4xl md:text-6xl leading-tight">Good to know</h2>
-            <div className="gold-divider w-32 mx-auto mt-8" />
-          </Reveal>
-          <Reveal className="bg-card border border-gold/20 rounded-3xl p-8 md:p-12 shadow-luxe">
-            <ul className="list-disc pl-5 space-y-5 text-charcoal/75 text-lg leading-relaxed marker:text-gold-deep">
-              {goodToKnow.map((item) => <li key={item}>{item}</li>)}
-            </ul>
+        <div className="max-w-7xl mx-auto px-6 grid lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] gap-12 lg:gap-16 items-center">
+          <div className="min-w-0">
+            <Reveal className="text-center lg:text-left mb-10">
+              <p className="text-gold-deep uppercase tracking-[0.4em] text-xs mb-5">Before you book</p>
+              <h2 className="font-display text-4xl md:text-6xl leading-tight">Good to know</h2>
+              <div className="gold-divider w-32 mx-auto lg:mx-0 mt-8" />
+            </Reveal>
+            <div className="space-y-5">
+              {goodToKnow.map((item, i) => {
+                const Icon = item.icon;
+                return (
+                  <Reveal key={item.title} delay={i * 0.05} className="group flex gap-5 bg-card border border-gold/20 rounded-3xl p-6 shadow-luxe hover:border-gold/50 hover:-translate-y-2 transition-all duration-500">
+                    <div className="shrink-0 w-12 h-12 rounded-xl bg-charcoal flex items-center justify-center group-hover:scale-110 transition-transform">
+                      <Icon className="w-6 h-6 text-gold" strokeWidth={1.5} />
+                    </div>
+                    <div className="min-w-0">
+                      <h3 className="font-display text-2xl mb-2">{item.title}</h3>
+                      <p className="text-charcoal/70 text-sm leading-relaxed">{item.text}</p>
+                    </div>
+                  </Reveal>
+                );
+              })}
+            </div>
+          </div>
+          <Reveal>
+            <img src={cavapoo} alt="Cavapoo on the grooming table wearing a handmade floral bandana" loading="lazy" width={1440} height={1920} className="w-full aspect-[4/3] lg:aspect-[4/5] object-cover object-[50%_45%] rounded-3xl shadow-luxe" />
           </Reveal>
         </div>
       </section>
 
-      <section className="bg-charcoal text-cream py-24 md:py-36">
-        <div className="max-w-7xl mx-auto px-6">
+      <section className="bg-charcoal text-cream py-24 md:py-36 relative overflow-hidden">
+        <div aria-hidden="true" className="absolute inset-0 opacity-[0.04] pointer-events-none" style={{ backgroundImage: "radial-gradient(circle at 25% 20%, var(--gold) 0%, transparent 50%), radial-gradient(circle at 75% 80%, var(--gold) 0%, transparent 50%)" }} />
+        <div className="relative max-w-7xl mx-auto px-6">
           <Reveal className="text-center mb-14">
-            <h2 className="font-display text-4xl md:text-6xl leading-tight">From owners of nervous dogs</h2>
+            <p className="text-gold uppercase tracking-[0.4em] text-xs mb-5">★★★★★ Reviews</p>
+            <h2 className="font-display text-4xl md:text-6xl leading-tight">From owners of <span className="text-gradient-gold">nervous dogs</span></h2>
             <div className="gold-divider w-32 mx-auto mt-8" />
           </Reveal>
           <div className="grid lg:grid-cols-3 gap-6">
             {nervousDogReviews.map((review, i) => (
-              <Reveal as="figure" key={review.name} delay={i * 0.05} className="bg-cream/[0.03] border border-gold/15 rounded-3xl p-8 shadow-luxe">
-                <blockquote className="font-serif italic text-cream/90 text-lg leading-relaxed">"{review.text}"</blockquote>
-                <figcaption className="mt-6">
+              <Reveal as="figure" key={review.name} delay={i * 0.05} className="relative flex flex-col h-full bg-cream/[0.03] border border-gold/15 rounded-3xl p-8 shadow-luxe hover:border-gold/50 hover:-translate-y-2 hover:shadow-gold transition-all duration-500">
+                <span aria-hidden="true" className="absolute right-6 top-2 font-display text-6xl leading-none text-gold/15 pointer-events-none">“</span>
+                <div className="flex gap-1 text-gold mb-4 pr-14">
+                  {"★★★★★".split("").map((star, index) => <span key={index}>{star}</span>)}
+                </div>
+                <blockquote className="font-serif italic text-cream/90 text-lg leading-relaxed pb-8">"<HighlightedReview text={review.text} name={review.name} />"</blockquote>
+                <figcaption className="mt-auto border-t border-gold/15 pt-6">
                   <span className="block text-gold uppercase tracking-widest text-xs">— {review.name}{review.loc ? `, ${review.loc}` : ""}</span>
                   <span className="block text-gold/50 text-[10px] uppercase tracking-widest mt-1">{review.date}</span>
                 </figcaption>
               </Reveal>
             ))}
           </div>
+          <Reveal className="mt-16 flex justify-center">
+            <a href="https://share.google/SOSlKwz1AnW3fGiey" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-3 bg-gradient-gold text-charcoal px-8 py-4 rounded-full font-semibold tracking-wide shadow-gold hover:scale-105 transition-transform">
+              <span className="text-lg">★</span> See All 70+ Google Reviews
+            </a>
+          </Reveal>
         </div>
       </section>
 
