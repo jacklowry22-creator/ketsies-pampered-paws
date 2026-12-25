@@ -91,7 +91,7 @@ export function Contact() {
               }}
               className="block bg-card border border-gold/40 rounded-2xl p-6 hover:border-gold-deep transition-colors group shadow-luxe"
             >
-              <p className="text-gold-deep uppercase tracking-widest text-xs mb-2">First-time client?</p>
+              <p className="text-gold-deep uppercase tracking-widest text-xs mb-2">New puppy?</p>
               <p className="font-display text-xl text-charcoal">
                 Start with our <span className="text-gold-deep group-hover:underline">Puppy Introduction Groom →</span>
               </p>
