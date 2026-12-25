@@ -1,5 +1,77 @@
 import { Reveal } from "@/components/Reveal";
 import { Check, Phone } from "lucide-react";
+import { useEffect, useState, type ReactNode } from "react";
+import { useReveal } from "@/hooks/use-reveal";
+
+function PuppyServiceCard({ children, className }: { children: ReactNode; className: string }) {
+  const ref = useReveal<HTMLDivElement>();
+  const [highlighted, setHighlighted] = useState(false);
+  const [reducedMotion, setReducedMotion] = useState(false);
+
+  useEffect(() => {
+    const card = ref.current;
+    if (!card) return;
+    let frame = 0;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const arrive = () => {
+      cancelAnimationFrame(frame);
+      clearTimeout(timer);
+      setHighlighted(false);
+      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      setReducedMotion(reduced);
+      if (reduced) {
+        card.style.transition = "none";
+        card.classList.add("visible");
+      }
+      card.scrollIntoView({ behavior: reduced ? "instant" : "smooth", block: "start" });
+      let previousY = window.scrollY;
+      let stableFrames = 0;
+      const started = performance.now();
+      const settled = () => {
+        stableFrames = Math.abs(window.scrollY - previousY) < 0.5 ? stableFrames + 1 : 0;
+        previousY = window.scrollY;
+        const style = getComputedStyle(card);
+        const revealed = style.opacity === "1" && (style.transform === "none" || style.transform === "matrix(1, 0, 0, 1, 0, 0)");
+        if (performance.now() - started > 150 && stableFrames >= 4 && revealed) {
+          setHighlighted(true);
+          timer = setTimeout(() => setHighlighted(false), 2000);
+        } else {
+          frame = requestAnimationFrame(settled);
+        }
+      };
+      frame = requestAnimationFrame(settled);
+    };
+    const onHashChange = () => {
+      if (window.location.hash === "#puppy-introduction-groom") arrive();
+    };
+    window.addEventListener("puppy-introduction-arrival", arrive);
+    window.addEventListener("hashchange", onHashChange);
+    onHashChange();
+    return () => {
+      cancelAnimationFrame(frame);
+      clearTimeout(timer);
+      window.removeEventListener("puppy-introduction-arrival", arrive);
+      window.removeEventListener("hashchange", onHashChange);
+    };
+  }, [ref]);
+
+  return (
+    <div
+      id="puppy-introduction-groom"
+      ref={ref}
+      className={`reveal ${className}`}
+      style={{
+        scrollMarginTop: "8rem",
+        ...(highlighted ? {
+          borderColor: "var(--gold)",
+          boxShadow: reducedMotion ? "none" : "0 0 24px var(--gold), inset 0 0 0 1px var(--gold)",
+        } : {}),
+      }}
+    >
+      {children}
+    </div>
+  );
+}
 
 const services = [
   {
@@ -96,8 +168,9 @@ export function Services() {
 
         <div className="grid md:grid-cols-2 gap-6">
           {services.map((s) => {
+            const Card = s.name === "Puppy Introduction Groom" ? PuppyServiceCard : Reveal;
             return (
-              <Reveal
+              <Card
                 key={s.name}
                 className={`relative rounded-3xl p-8 md:p-10 border transition-all duration-500 hover:-translate-y-1 ${
                   s.featured
@@ -131,7 +204,7 @@ export function Services() {
                     ))}
                   </ul>
                 )}
-              </Reveal>
+              </Card>
             );
           })}
         </div>

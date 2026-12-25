@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Phone, MessageCircle, MapPin, Mail, Check } from "lucide-react";
 import { useReveal } from "@/hooks/use-reveal";
+import { Link } from "@tanstack/react-router";
 
 export function Contact() {
   const [status, setStatus] = useState<"idle" | "sending" | "ok" | "err">("idle");
@@ -78,8 +79,16 @@ export function Contact() {
               </div>
             </div>
 
-            <a
-              href="#services"
+            <Link
+              to="/"
+              hash="puppy-introduction-groom"
+              hashScrollIntoView={false}
+              resetScroll={false}
+              onClick={(event) => {
+                if (event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
+                  window.dispatchEvent(new Event("puppy-introduction-arrival"));
+                }
+              }}
               className="block bg-card border border-gold/40 rounded-2xl p-6 hover:border-gold-deep transition-colors group shadow-luxe"
             >
               <p className="text-gold-deep uppercase tracking-widest text-xs mb-2">First-time client?</p>
@@ -87,7 +96,7 @@ export function Contact() {
                 Start with our <span className="text-gold-deep group-hover:underline">Puppy Introduction Groom →</span>
               </p>
               <p className="text-charcoal/70 text-sm mt-2">A gentle, calm first grooming experience designed to build a positive lifelong relationship with grooming.</p>
-            </a>
+            </Link>
 
             <div className="rounded-3xl overflow-hidden shadow-luxe border border-border h-[340px]">
               <iframe
