@@ -1,3 +1,4 @@
+import { Link } from "@tanstack/react-router";
 import { Logo } from "./Logo";
 import { Phone, MapPin, Facebook } from "lucide-react";
 
@@ -44,14 +45,22 @@ export function Footer() {
             <p className="text-gold uppercase tracking-widest text-xs mb-4">Quick Links</p>
             <nav className="flex flex-col gap-2">
               {["#about", "#services", "#gallery", "#reviews", "#faq", "#contact"].map((href) => (
-                <a
+                <Link
                   key={href}
-                  href={href}
+                  to="/"
+                  hash={href.slice(1)}
+                  hashScrollIntoView={{ behavior: "smooth" }}
                   className="text-cream/60 text-sm hover:text-gold transition-colors capitalize"
                 >
                   {href.replace("#", "")}
-                </a>
+                </Link>
               ))}
+              <Link
+                to="/one-on-one-dog-grooming"
+                className="text-cream/60 text-sm hover:text-gold transition-colors"
+              >
+                One-on-One Grooming
+              </Link>
             </nav>
           </div>
         </div>

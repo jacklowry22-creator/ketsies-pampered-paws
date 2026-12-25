@@ -1,3 +1,4 @@
+import { Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { Logo } from "./Logo";
 import { Menu, X, Phone } from "lucide-react";
@@ -35,19 +36,21 @@ export function Nav() {
         Mon–Sat • 7am–4pm • Closed Sundays
       </div>
       <div className={`max-w-7xl mx-auto px-6 flex items-center justify-between transition-all ${scrolled ? "py-2" : "py-3"}`}>
-        <a href="#top" className="flex items-center gap-3">
+        <Link to="/" hash="top" hashScrollIntoView={{ behavior: "smooth" }} className="flex items-center gap-3">
           <Logo className="text-3xl md:text-4xl" />
-        </a>
+        </Link>
 
         <nav className="hidden lg:flex items-center gap-8">
           {links.map((l) => (
-            <a
+            <Link
               key={l.href}
-              href={l.href}
+              to="/"
+              hash={l.href.slice(1)}
+              hashScrollIntoView={{ behavior: "smooth" }}
               className="text-sm uppercase tracking-[0.2em] text-cream/90 hover:text-gold transition-colors"
             >
               {l.label}
-            </a>
+            </Link>
           ))}
           <a
             href="tel:8455586870"
@@ -70,14 +73,16 @@ export function Nav() {
         <div className="lg:hidden bg-charcoal/95 backdrop-blur-lg mt-2 mx-4 rounded-2xl border border-gold/20 p-6 animate-fade-up">
           <nav className="flex flex-col gap-4">
             {links.map((l) => (
-              <a
+              <Link
                 key={l.href}
-                href={l.href}
+                to="/"
+                hash={l.href.slice(1)}
+                hashScrollIntoView={{ behavior: "smooth" }}
                 onClick={() => setOpen(false)}
                 className="text-cream uppercase tracking-widest text-sm py-2 border-b border-gold/10"
               >
                 {l.label}
-              </a>
+              </Link>
             ))}
             <a
               href="tel:8455586870"

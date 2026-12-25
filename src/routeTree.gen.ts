@@ -10,33 +10,43 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as OneOnOneDogGroomingRouteImport } from './routes/one-on-one-dog-grooming'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const OneOnOneDogGroomingRoute = OneOnOneDogGroomingRouteImport.update({
+  id: '/one-on-one-dog-grooming',
+  path: '/one-on-one-dog-grooming',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/one-on-one-dog-grooming': typeof OneOnOneDogGroomingRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/one-on-one-dog-grooming': typeof OneOnOneDogGroomingRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/one-on-one-dog-grooming': typeof OneOnOneDogGroomingRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths: '/' | '/one-on-one-dog-grooming'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to: '/' | '/one-on-one-dog-grooming'
+  id: '__root__' | '/' | '/one-on-one-dog-grooming'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  OneOnOneDogGroomingRoute: typeof OneOnOneDogGroomingRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +58,19 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/one-on-one-dog-grooming': {
+      id: '/one-on-one-dog-grooming'
+      path: '/one-on-one-dog-grooming'
+      fullPath: '/one-on-one-dog-grooming'
+      preLoaderRoute: typeof OneOnOneDogGroomingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  OneOnOneDogGroomingRoute: OneOnOneDogGroomingRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

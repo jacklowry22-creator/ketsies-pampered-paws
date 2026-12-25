@@ -1,3 +1,4 @@
+import { Link } from "@tanstack/react-router";
 import { Reveal } from "@/components/Reveal";
 import { Heart, Clock, Sparkles, Gift, Trees, PawPrint } from "lucide-react";
 
@@ -63,6 +64,14 @@ export function WhyUs() {
                 </div>
                 <h3 className="font-display text-2xl mb-3 text-cream">{item.title}</h3>
                 <p className="text-cream/70 text-sm leading-relaxed">{item.body}</p>
+                {item.title === "Dedicated One-on-One Grooming" && (
+                  <Link
+                    to="/one-on-one-dog-grooming"
+                    className="inline-block mt-4 text-gold text-sm hover:underline underline-offset-4"
+                  >
+                    How one-on-one works →
+                  </Link>
+                )}
               </Reveal>
             );
           })}

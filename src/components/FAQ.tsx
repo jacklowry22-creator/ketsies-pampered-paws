@@ -7,6 +7,10 @@ export const faqs = [
     a: "A standard grooming session usually takes between 60–90 minutes, depending on your dog's breed, temperament, coat condition, and whether matting is present.",
   },
   {
+    q: "What if my dog's coat is matted?",
+    a: "An estimate from a photo is a starting point. The final price depends on your dog's coat, so if there's matting, the price may change once we see the condition in person. Matting takes extra time and product, and we only dematte when it's humane.",
+  },
+  {
     q: "What are your operating hours?",
     a: "We are open Monday through Saturday, 7:00 AM – 4:00 PM. Closed Sundays.",
   },
