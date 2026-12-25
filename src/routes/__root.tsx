@@ -33,7 +33,7 @@ export const Route = createRootRoute({
       {
         name: "description",
         content:
-          "Boutique one-on-one dog grooming in Pearl River, NY. Founded by Colette. Call or text 845-558-6870.",
+          "Boutique dog grooming in Pearl River, NY. Founded by Colette. Call or text 845-558-6870.",
       },
       { name: "author", content: "Ketsie's Dog Grooming" },
       { name: "msvalidate.01", content: "27909F6B1AC03C1F19AF7E64B612081C" },
@@ -41,7 +41,7 @@ export const Route = createRootRoute({
       {
         property: "og:description",
         content:
-          "Boutique one-on-one dog grooming in Pearl River, NY. Founded by Colette. Call or text 845-558-6870.",
+          "Boutique dog grooming in Pearl River, NY. Founded by Colette. Call or text 845-558-6870.",
       },
       { property: "og:type", content: "website" },
       { property: "og:site_name", content: "Ketsie's Dog Grooming" },
@@ -67,7 +67,7 @@ export const Route = createRootRoute({
           "@type": "LocalBusiness",
           name: "Ketsie's Dog Grooming",
           description:
-            "Boutique one-on-one dog grooming studio in Pearl River, NY founded by Colette.",
+            "Boutique dog grooming studio in Pearl River, NY founded by Colette.",
           url: "https://www.ketsiesdoggrooming.com",
           telephone: "+1-845-558-6870",
           founder: { "@type": "Person", name: "Colette" },

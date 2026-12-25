@@ -4,7 +4,7 @@ import { Heart, Clock, Sparkles, Gift, Trees, PawPrint } from "lucide-react";
 const items = [
   {
     icon: Heart,
-    title: "True One-on-One Care",
+    title: "Private Sessions by Request",
     body: "Your dog is the star! We offer dedicated one-on-one sessions by request — perfect for nervous, anxious, or senior dogs. While we typically manage appointments to keep our studio quiet, these dedicated solo sessions ensure your pup is the only dog in the room during their groom. Please request this at the time of booking!",
   },
   {
