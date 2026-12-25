@@ -6,7 +6,7 @@ const pledges = [
   {
     icon: ShieldCheck,
     title: "Tailored Grooming Experience",
-    body: "We offer standard professional grooming and, by request, exclusive One-on-One sessions. If your pup prefers a quiet, solo environment — or if you have a nervous, anxious, or senior dog — please let us know when booking! We will prioritize scheduling these sessions so your companion is the only dog in our studio.",
+    body: "Most dogs do great in our regular appointments. For nervous, anxious, or senior dogs, we set aside our first appointment each morning for one-on-one grooming, with no other dogs in the studio. A surcharge applies. Let us know when you book and we'll find you the next open morning.",
   },
   {
     icon: Home,

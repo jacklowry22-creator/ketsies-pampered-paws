@@ -16,7 +16,7 @@ export const faqs = [
   },
   {
     q: "How does one-on-one grooming work?",
-    a: "One-on-one grooming is available by appointment only. This option is ideal for dogs who are nervous, senior, anxious, or need extra attention. These appointments ensure your dog is the only pet in the studio during their session and are typically scheduled first thing in the morning. Please note: one-on-one grooming is available at an additional cost. Give us a call to book.",
+    a: "We dedicate our first appointment each morning to one-on-one grooming. It is ideal for nervous, anxious, or senior dogs, or any dog that does better without others around. Your dog is the only one in the studio, and we ask that you pick up as soon as the groom is done so the next appointment can start on time. There is one of these appointments a day, so please plan to book a week or two ahead. A surcharge applies. Call or text Colette at 845-558-6870 to reserve a morning.",
   },
   {
     q: "Do you use cages?",

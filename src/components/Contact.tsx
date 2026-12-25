@@ -164,7 +164,7 @@ export function Contact() {
                     <option>Puppy Introduction Groom</option>
                     <option>Full Deshed Treatment</option>
                     <option>Nail Trimming</option>
-                    <option>One-on-One Session</option>
+                    <option>One-on-One Morning Appointment</option>
                     <option>Not sure — please advise</option>
                   </select>
                 </div>
